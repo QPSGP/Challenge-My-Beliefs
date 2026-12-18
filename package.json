@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1",
+    "sync": "node scripts/git-sync.mjs",
     "setup:email": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-email.ps1"
   },
   "keywords": [

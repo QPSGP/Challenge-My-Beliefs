@@ -1,0 +1,4 @@
+{
+  "install": "[ ! -d '/agent/repos/Challenge-My-Beliefs' ] || cd '/agent/repos/Challenge-My-Beliefs' || exit $?\nnpm ci",
+  "start": "[ ! -d '/agent/repos/Challenge-My-Beliefs' ] || cd '/agent/repos/Challenge-My-Beliefs' || exit $?\nbash .cursor/start.sh"
+}

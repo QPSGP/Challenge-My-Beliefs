@@ -4,7 +4,7 @@
 
 ```
 Cursor agent finishes
-    → stop hook runs scripts/git-sync.ps1
+    → stop hook runs scripts/git-sync.mjs
     → git commit + push to GitHub (main)
     → Vercel detects push and deploys
     → Live site updates
@@ -28,7 +28,7 @@ Production URL: https://challenge-my-beliefs.vercel.app
 
 File: `.cursor/hooks.json`
 
-When a Cursor **agent** finishes a turn, the `stop` hook runs `scripts/git-sync.ps1`, which:
+When a Cursor **agent** finishes a turn, the `stop` hook runs `scripts/git-sync.mjs` (Node, so it works on Windows and Linux), which:
 
 - Stages all changes
 - Commits with message `chore: auto-sync from Cursor (timestamp)`
@@ -42,23 +42,25 @@ When a Cursor **agent** finishes a turn, the `stop` hook runs `scripts/git-sync.
 
 ### Manual sync (same script)
 
-```powershell
+```bash
 npm run sync
 ```
 
 ### Opt out of auto push
 
-Set in PowerShell before using Cursor, or in `.env.local` (not committed):
+Set this before using Cursor, or in `.env.local` (not committed):
 
-```powershell
-$env:CURSOR_AUTO_GIT_PUSH = "0"
+```bash
+CURSOR_AUTO_GIT_PUSH=0
 ```
+
+On Windows PowerShell: `$env:CURSOR_AUTO_GIT_PUSH = "0"`
 
 ### Optional git identity overrides
 
-```powershell
-$env:GIT_USER_NAME = "Your Name"
-$env:GIT_USER_EMAIL = "you@example.com"
+```bash
+GIT_USER_NAME="Your Name"
+GIT_USER_EMAIL="you@example.com"
 ```
 
 ### Logs

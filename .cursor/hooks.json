@@ -3,7 +3,7 @@
   "hooks": {
     "stop": [
       {
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1 -HookMode",
+        "command": "node scripts/git-sync.mjs --hook",
         "timeout": 120
       }
     ]

@@ -30,7 +30,7 @@ A belief changes only when stronger evidence, grounded in objective reality and 
 ## Auto deploy (Cursor → GitHub → Vercel)
 
 - Hook config: `.cursor/hooks.json`
-- Sync script: `scripts/git-sync.ps1`
+- Sync script: `scripts/git-sync.mjs` (works on Windows and Linux; `scripts/git-sync.ps1` remains for a direct PowerShell call)
 - Manual push: `npm run sync`
 - Full setup: [DEPLOY.md](./DEPLOY.md)
 
